@@ -1,0 +1,65 @@
+This sets up the environment on JLSE for work using ML to tune QoS classes
+
+### 1. Add relevant modules to the environment
+Run these commands and add add them to ~/.bashrc
+```
+module purge
+module use /soft/modulefiles
+module load openmpi/2.1.6-gcc
+module load cmake
+module load spack
+module load boost
+```
+### 2. Install ROSS
+```
+git clone http://github.com/carothersc/ROSS.git
+cd ROSS
+mkdir build
+cd build
+ARCH=x86_64 CC=mpicc CXX=mpicxx cmake -DCMAKE_INSTALL_PREFIX=/gpfs/jlse-fs0/users/kabrown/dl-qos ../
+make -j 4
+make install
+```
+
+### 3. Install ARGOBOTS
+```
+git clone https://github.com/pmodels/argobots.git
+cd argobots/
+./autogen.sh
+mkdir build
+cd build
+../configure --prefix=/gpfs/jlse-fs0/users/kabrown/dl-qos
+make -j 4
+make install
+```
+
+### 4. Install SWM
+```
+git clone git@github.com:kevinabrown/SWM-workloads-fork.git
+cd SWM-workloads-fork/
+git checkout kevin-updates
+cd swm
+./prepare.sh
+mkdir build
+cd build
+../configure --prefix=/gpfs/jlse-fs0/users/kabrown/dl-qos
+make -j 4
+make install
+```
+
+### 5. Install CODES
+```
+git clone git@github.com:kevinabrown/codes.git
+git checkout kevin-dl-and-qos
+./prepare.sh
+mkdir build
+cd build
+../configure --with-online=/gpfs/jlse-fs0/users/kabrown/dl-qos --with-boost PKG_CONFIG_PATH=/gpfs/jlse-fs0/users/kabrown/dl-qos/lib/pkgconfig --prefix=/gpfs/jlse-fs0/users/kabrown/dl-qos CC=mpicc CXX=mpicxx CFLAGS=-g
+make -j 4
+make install
+```
+
+
+
+
+
