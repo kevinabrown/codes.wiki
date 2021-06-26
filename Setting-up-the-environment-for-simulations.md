@@ -2,7 +2,7 @@ This sets up the environment on JLSE for work using ML to tune QoS classes
 
 ### 1. Add relevant modules to the environment
 Run these commands and add add them to ~/.bashrc
-```
+```bash
 module purge
 module use /soft/modulefiles
 module load openmpi/2.1.6-gcc
