@@ -67,7 +67,13 @@ git checkout kevin-dl-and-qos
 ./prepare.sh
 mkdir build
 cd build
+
+# JLSE
 ../configure --with-online=/gpfs/jlse-fs0/users/kabrown/dl-qos --with-boost PKG_CONFIG_PATH=/gpfs/jlse-fs0/users/kabrown/dl-qos/lib/pkgconfig --prefix=/gpfs/jlse-fs0/users/kabrown/dl-qos CC=mpicc CXX=mpicxx CFLAGS=-g
+
+# BEBOP
+../configure  --with-online=/home/kabrown/opt/swm-intel --with-boost=/gpfs/fs1/software/centos7/spack-latest/opt/spack/linux-centos7-x86_64/gcc-8.2.0/boost-1.76.0-yunfh5k --prefix=/home/kabrown/opt/codes-dev-routing CC=mpicc CXX=mpicxx CFLAGS=-g
+
 make -j 4
 make install
 ```
