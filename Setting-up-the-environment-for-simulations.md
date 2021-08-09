@@ -60,6 +60,13 @@ make install
 ```
 
 
+# BEBOP
+
+```console
+module load gcc/8.2.0-g7hppkz  
+module load openmpi  
+```
+```
 
 
 
