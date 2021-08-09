@@ -2,13 +2,20 @@ This sets up the environment on JLSE for work using ML to tune QoS classes
 
 ### 1. Add relevant modules to the environment
 Run these commands and add add them to ~/.bashrc
-```bash
+```console
+# JLSE
 module purge
 module use /soft/modulefiles
 module load openmpi/2.1.6-gcc
 module load cmake
 module load spack
 module load boost
+
+# BEBOP
+module load  gcc/8.2.0-xhxgy33
+module load openmpi  
+module load cmake  
+module load boost/1.76.0-yunfh5k
 ```
 ### 2. Install ROSS
 ```
@@ -58,15 +65,4 @@ cd build
 make -j 4
 make install
 ```
-
-
-# BEBOP
-
-```console
-module load gcc/8.2.0-g7hppkz  
-module load openmpi  
-```
-```
-
-
 
