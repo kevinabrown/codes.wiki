@@ -49,7 +49,13 @@ cd swm
 ./prepare.sh
 mkdir build
 cd build
+
+# JLSE
 ../configure --prefix=/gpfs/jlse-fs0/users/kabrown/dl-qos
+
+# BEBOP
+../configure --prefix=/home/kabrown/opt/swm-intel --with-boost=/gpfs/fs1/software/centos7/spack-latest/opt/spack/linux-centos7-x86_64/gcc-8.2.0/boost-1.76.0-yunfh5k
+
 make -j 4
 make install
 ```
