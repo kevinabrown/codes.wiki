@@ -16,6 +16,16 @@ module load  gcc/8.2.0-xhxgy33
 module load openmpi  
 module load cmake  
 module load boost/1.76.0-yunfh5k
+
+# Local machine
+// install gcc
+// install g++
+// install flex
+// install bison
+// install cmake
+// install git
+// install openmpi
+// install boost
 ```
 ### 2. Install ROSS
 ```
