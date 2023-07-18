@@ -146,7 +146,7 @@ $ cat /home/kevin/workspace/experiments/workloads/alloc.conf
 42 41 31 10 57 20 0 40 66 64 4 22 33 58 37 59 47 43 54 50 14 35 44 16 63 56 36 30 19 51 27 34 17 29 53 60
 
 
-# To run a workload with multiple jobs, specify each job on a different line.
+# To run a workload with multiple jobs, specify each job on a different line. Synthetic pattern names are specified in src/network-workloads/model-net-mpi-replay.c
 
 ```
 
