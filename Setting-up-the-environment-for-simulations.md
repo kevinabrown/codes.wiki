@@ -93,14 +93,14 @@ make install
 ```
 
 # If SWMs are installed to /gpfs/jlse-fs0/users/kabrown/dl-qos, the following should be noted.
-# SWM configuration files are installed in /gpfs/jlse-fs0/users/kabrown/dl-qos
+# SWM application configuration files are installed in /gpfs/jlse-fs0/users/kabrown/dl-qos
 
 $ ls /gpfs/jlse-fs0/users/kabrown/dl-qos/share
 allreduce256_workload.json  example.json  incast.json		 layered_allbcast.json	      milc_skeleton.json	 periodic_aggressor.json  workload1.json
-allreduce32_workload.json   incast1.json  lammps_workload1.json  many_to_many_workload1.json  milc_skeleton.json.bk	 skeleton.json		  workload.json
-allreduce_workload.json     incast2.json  lammps_workload.json	 many_to_many_workload.json   milc_skeleton.json.kronos  spread_workload.json
+allreduce32_workload.json   incast1.json  lammps_workload1.json  many_to_many_workload1.json  skeleton.json		  workload.json
+allreduce_workload.json     incast2.json  lammps_workload.json	 many_to_many_workload.json   spread_workload.json
 
-# "size" indicate the number of processes (or ranks) for the skeleton application
+# "size" indicates the number of processes (or ranks) for the skeleton application
 $ cat milc_skeleton.json
 {
 "jobs" : {
