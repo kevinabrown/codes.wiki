@@ -120,9 +120,9 @@ $ cat milc_skeleton.json
     }
 }
 
-# Along with the network configurations, the following workload configurations are specified when running the simulations
-# 1: workload config - specifies the list of applications or traffic patterns. Each line specifies a workload (work.load in the example)
-# 2: allocation config - specifies the rank-node allocation mapping. Each line specifies a mapping for the workload on the corresponding line in the workload config file (alloc.conf in the example)
+# Along with the network configuration, the following workload configurations are specified when running the simulations
+# 1: jobs config - specifies the list of applications or traffic patterns. Each line specifies a job (work.load in the example)
+# 2: allocation config - specifies the rank-node allocation mapping. Each line specifies a mapping for the job on the corresponding line in the job config file (alloc.conf in the example)
 
 $ /gpfs/jlse-fs0/users/kabrown/dl-qos/bin/model-net-mpi-replay --synch=1 --workload_type=online \
     --workload_conf_file=/home/kevin/workspace/experiments/workloads/work.load \
@@ -132,7 +132,7 @@ $ /gpfs/jlse-fs0/users/kabrown/dl-qos/bin/model-net-mpi-replay --synch=1 --workl
     &>> /home/kevin/workspace/experiments/test/milc36.rand.out
 
 
-# For workload config 
+# For jobs config 
 #   1st column: number of ranks
 #   2nd column: name of job (SWM name or synthetic pattern name)
 #   3rd column: default qos level of job (not applicable for all CODES branches/forks)
@@ -146,7 +146,7 @@ $ cat /home/kevin/workspace/experiments/workloads/alloc.conf
 42 41 31 10 57 20 0 40 66 64 4 22 33 58 37 59 47 43 54 50 14 35 44 16 63 56 36 30 19 51 27 34 17 29 53 60
 
 
-# To run a workload with multiple jobs, specify each job on a different line. Synthetic pattern names are specified in src/network-workloads/model-net-mpi-replay.c
+# To run a workload with multiple jobs, specify each job on a different line of the jobs config file. Synthetic pattern names are specified in src/network-workloads/model-net-mpi-replay.c
 
 ```
 
