@@ -1,0 +1,68 @@
+### Synthetic Workload Injection Period File
+
+For a given synthetic workload, specifies _when_ the workload should change it's injection load and the _new injection load_. 
+
+**Usage**
+
+```
+model-net-mpi-replay --synch=1 ... --workload_period_file=/path/to/file.period ...
+```
+
+There must be a line in this period file to correspond to each line in the workload configuration file. That is, the job listed in line X of the workload configuration file will have it's period entries listed on line X of the period file.
+
+**File Format**
+> `<count_of_entries_on_line> [<entry0_timestamp>:<entry0_injection_load> [<entry0_timestamp>:<entry0_injection_load>]]`
+
+Example 1: Two synthetic jobs, one load change entry per job
+```
+# workload conf file - last value an each line indicates the initial injection load of the job
+$ cat ./workloads/alloci02.tpr/rand8320.load
+4160 synthetic1 1 47.6837
+1760 synthetic1 3 119.2093
+
+# period file
+$ cat ./workloads/alloci02.tpr/rand8320.period
+1 400000:28.0492
+1 600000:39.7364
+```  
+
+Example 2: Two synthetic jobs, one load change entry per job
+```
+# workload conf file - no injection load is specified for the all_reduce256 SWM workload
+$ cat ./workloads/alloct02.tpr/rand8320.load
+256 all_reduce256 1 0.0000
+832 synthetic1 0 47.6837
+
+# period file - no load change can be applied to the SWM workload in the first line. Two changes are made for the synthetic workload
+$ cat ./workloads/alloct02.tpr/rand8320_2.period
+0
+2 150000:119 250000:23.9
+```  
+
+
+Example 3: multiple SWM and synthetic jobs
+```
+# workload conf file
+$ cat ./workloads/alloci02.tpr/rand8320.load
+32 allreduce32 0 0.0000
+32 allreduce32 0 0.0000
+256 allreduce256 0 0.0000
+256 allreduce256 0 0.0000
+64 synthetic1 0 794.7286
+4160 synthetic1 1 47.6837
+1760 synthetic1 2 29.8023
+1760 synthetic1 3 119.2093
+
+# period file
+$ cat ./workloads/alloci02.tpr/rand8320.period
+0
+0
+0
+0
+0
+1 400000:28.0492
+1 200000:119.2093
+1 600000:39.7364
+```  
+
+
