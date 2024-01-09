@@ -1,4 +1,7 @@
-### Synthetic Workload Injection Period File
+
+***
+
+## Synthetic Workload Injection Period File
 
 For a given synthetic workload, specifies _when_ the workload should change it's injection load and the _new injection load_. 
 
@@ -64,5 +67,7 @@ $ cat ./workloads/alloci02.tpr/rand8320.period
 1 200000:119.2093
 1 600000:39.7364
 ```  
+
+***
 
 
