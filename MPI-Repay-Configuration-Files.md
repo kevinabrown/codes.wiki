@@ -11,7 +11,7 @@ For a given synthetic workload, specifies _when_ the workload should change it's
 model-net-mpi-replay --synch=1 ... --workload_period_file=/path/to/file.period ...
 ```
 
-There must be a line in this period file to correspond to each line in the workload configuration file. That is, the job listed in line X of the workload configuration file will have it's period entries listed on line X of the period file.
+There must be a line in this period file to correspond to each line in the workload configuration file. That is, the job listed in line X of the workload configuration file will have it's period entries listed on line X of the period file. Injection periods set for non-synthetic workloads are ignored.
 
 **File Format**
 > `<count_of_entries_on_line> [<entry0_timestamp>:<entry0_injection_load> [<entry0_timestamp>:<entry0_injection_load>]]`
