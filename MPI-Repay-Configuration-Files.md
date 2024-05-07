@@ -11,6 +11,11 @@ The following two files are used to specify the SWM (application) and synthetic 
     ...
 ```
 
+Notes:
+* The entry on the first line is for application with ID 0, second line is for application with ID 1, and so on.
+* All workload configuration files (workload ID config file, allocation file, period file, etc.) use the same job ID format. That is, the first line in all of these files will refer to the same job.
+
+
 ### The Workload ID
 Runtime flag:
 `--workload_conf_file=./conf/milc36+lammps32+ur4.load`
@@ -46,11 +51,6 @@ Each line represents the configuration for a different job. Line format:
 59 6 36 13
 ```
 
-
-
-Notes:
-* The entry on the first line is for application with ID 0, second line is for application with ID 1, and so on.
-* All other workload configuration files (workload ID config file, allocation file, period file, etc.) use the same job ID format. That is, the first line in all of these files will refer to the same job.
 
 
 ***
