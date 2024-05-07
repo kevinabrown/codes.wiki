@@ -11,7 +11,7 @@ The following two files are used to specify the (simulated or synthetic) jobs an
     ...
 ```
 
-### The Workload
+### The Workload ID
 Runtime flag:
 `--workload_conf_file=./conf/milc36+lammps32+ur4.load`
 
@@ -28,9 +28,30 @@ Each line represents the configuration for a different job. Line format:
 4 synthetic1 0 726.609003
 ```
 
+
+### The Allocation
+Runtime flag:
+`--alloc_file=/home=./conf/milc36+lammps32+ur4.conf`
+
+
+Configuration file:
+Each line represents the configuration for a different job. Line format: 
+
+`<node_id_for_rank0> [<node_id_for_rank1> [<node_id_for_rank0> [...]]]`
+
+```
+[kevin@mbp.m2: ~/…/kronos/experiments/ ]$ cat milc36+lammps32+ur4.conf
+3 8 70 61 40 30 34 20 32 51 39 29 15 46 47 68 65 43 37 63 38 0 26 62 50 19 44 41 35 71 5 1 12 66 17 4
+21 64 2 22 42 60 16 48 55 24 33 52 45 54 67 11 25 56 14 23 57 58 18 31 49 9 53 7 28 69 10 27
+59 6 36 13
+```
+
+
+
 Notes:
 * The entry on the first line is for application with ID 0, second line is for application with ID 1, and so on.
-* All other workload configuration files (allocation file, period file, etc.) use the same job ID format. That is, the first line in all of these files will refer to the same job.
+* All other workload configuration files (workload ID config file, allocation file, period file, etc.) use the same job ID format. That is, the first line in all of these files will refer to the same job.
+
 
 ***
 
