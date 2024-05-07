@@ -3,7 +3,7 @@
 
 ## Workload ID and Allocation (Nodes-Rank Mapping) Configuration
 
-The following two files are used to specify the (simulated or synthetic) jobs and the allocation of nodes to each jobs.
+The following two files are used to specify the SWM (application) and synthetic jobs and the allocation of nodes to each jobs.
 ```
 ./model-net-mpi-replay --synch=1 --workload_type=online
     --workload_conf_file=./conf/milc36+lammps32+ur4.load \
@@ -19,7 +19,7 @@ Runtime flag:
 Configuration file:
 Each line represents the configuration for a different job. Line format: 
 
-`<number_of_nodes> <application_name> <default_qos_level> <injection_rate(synthetic workload)>`
+`<number_of_nodes> <application_name> <default_qos_level> <injection_rate (only used for synthetic workload)>`
 
 ```
 [kevin@mbp.m2: ~/…/kronos/experiments/ ]$ cat milc36+lammps32+ur4.load
