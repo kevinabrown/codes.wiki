@@ -1,7 +1,7 @@
 
 ***
 
-## Workload and Allocation (Nodes-Rank Mapping) Configuration
+## Workload ID and Allocation (Nodes-Rank Mapping) Configuration
 
 The following two files are used to specify the (simulated or synthetic) jobs and the allocation of nodes to each jobs.
 ```
@@ -11,7 +11,7 @@ The following two files are used to specify the (simulated or synthetic) jobs an
     ...
 ```
 
-#### The Workload
+### The Workload
 Runtime flag:
 `--workload_conf_file=./conf/milc36+lammps32+ur4.load`
 
@@ -27,6 +27,10 @@ Each line represents the configuration for a different job. Line format:
 32 lammps 0 0.00
 4 synthetic1 0 726.609003
 ```
+
+Notes:
+* The entry on the first line is for application with ID 0, second line is for application with ID 1, and so on.
+* All other workload configuration files (allocation file, period file, etc.) use the same job ID format. That is, the first line in all of these files will refer to the same job.
 
 ***
 
